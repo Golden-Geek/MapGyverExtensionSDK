@@ -51,7 +51,7 @@ jobs:
           rustup toolchain install "$rust_version" --profile minimal
           npm ci --prefix .golden-author
           cargo +"$rust_version" build --locked --release \
-            --manifest-path .golden-author/Cargo.toml -p golden_extensions \
+            --manifest-path .golden-author/Cargo.toml -p golden_extensions -p golden_extension_test \
             --bin golden_extension_archive --bin golden_extension_test
       - name: Prepare extension sources
         working-directory: .extension

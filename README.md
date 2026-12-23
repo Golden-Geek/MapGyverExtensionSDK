@@ -33,7 +33,7 @@ git clone https://github.com/Golden-Geek/GoldenCore.git .golden-author
 git -C .golden-author checkout --detach 4c98e4efc9c78ac39389c40edc7025107da3bc8f
 rustup toolchain install 1.97.0 --profile minimal
 npm ci --prefix .golden-author
-cargo +1.97.0 build --locked --release --manifest-path .golden-author/Cargo.toml -p golden_extensions --bin golden_extension_archive --bin golden_extension_test
+cargo +1.97.0 build --locked --release --manifest-path .golden-author/Cargo.toml -p golden_extensions -p golden_extension_test --bin golden_extension_archive --bin golden_extension_test
 ```
 
 Point the CLI at those binaries. On PowerShell, use:
