@@ -1,0 +1,8 @@
+[
+  {
+    "id": "render-tint",
+    "contribution": "render",
+    "input": [{ "id": "tint", "kind": "color", "value": [0.2, 0.4, 0.8, 1] }],
+    "expect": [0.2, 0.4, 0.8, 1]
+  }
+]

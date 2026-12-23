@@ -1,0 +1,4 @@
+.golden-author/
+node_modules/
+dist/
+*.golden-extension

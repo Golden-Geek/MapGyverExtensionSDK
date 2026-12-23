@@ -1,0 +1,94 @@
+name: Package a MapGyver extension
+
+on:
+  workflow_call:
+    inputs:
+      archive_name:
+        description: Archive filename prefix
+        required: true
+        type: string
+      tag:
+        description: Existing v-prefixed extension version tag, or empty to check the current commit
+        type: string
+        default: ''
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
+          path: .extension
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .mapgyver-sdk
+          sparse-checkout: host-sdk
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: Golden-Geek/GoldenCore
+          ref: 4c98e4efc9c78ac39389c40edc7025107da3bc8f
+          path: .golden-author
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .golden-author/.nvmrc
+          cache: npm
+          cache-dependency-path: .golden-author/package-lock.json
+      - name: Install pinned Golden tools
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/.golden-author/target
+        run: |
+          npm_version=$(node -p "require('./.golden-author/tools/bootstrap/toolchain.json').node.npm_version")
+          if [[ $(npm --version) != "$npm_version" ]]; then npm install --global "npm@$npm_version"; fi
+          rust_version=$(cat .golden-author/tools/bootstrap/rust-version)
+          rustup toolchain install "$rust_version" --profile minimal
+          npm ci --prefix .golden-author
+          cargo +"$rust_version" build --locked --release \
+            --manifest-path .golden-author/Cargo.toml -p golden_extensions \
+            --bin golden_extension_archive --bin golden_extension_test
+      - name: Prepare extension sources
+        working-directory: .extension
+        env:
+          GOLDEN_AUTHOR: ${{ github.workspace }}/.golden-author
+        run: |
+          if [[ -f tools/prepare-release.sh ]]; then
+            bash tools/prepare-release.sh
+          fi
+      - name: Test, pack and validate
+        working-directory: .extension
+        env:
+          ARCHIVE_NAME: ${{ inputs.archive_name }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          GOLDEN_EXTENSION_ARCHIVE: ${{ github.workspace }}/.golden-author/target/release/golden_extension_archive
+          GOLDEN_EXTENSION_TEST: ${{ github.workspace }}/.golden-author/target/release/golden_extension_test
+        run: |
+          [[ "$ARCHIVE_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]
+          tool=../.golden-author/packages/golden-extension-tool/cli.mjs
+          sdk=../.mapgyver-sdk/host-sdk/sdk.json
+          mkdir -p "$RUNNER_TEMP/package"
+          if [[ -f tests/cases.json ]]; then
+            node "$tool" test . --host "$sdk"
+          fi
+          archive="$RUNNER_TEMP/$ARCHIVE_NAME.golden-extension"
+          node "$tool" pack . --host "$sdk" --out "$archive"
+          node "$tool" validate "$archive" --host "$sdk" --json > "$RUNNER_TEMP/validated.json"
+          version=$(jq -er '
+            select(.structure == "valid" and .compatibility.compatible) | .inspection.manifest.version
+          ' "$RUNNER_TEMP/validated.json")
+          if [[ -n "$RELEASE_TAG" && "$RELEASE_TAG" != "v$version" ]]; then
+            echo "::error::Release tag must match the extension version v$version."
+            exit 1
+          fi
+          mv "$archive" "$RUNNER_TEMP/package/$ARCHIVE_NAME-$version.golden-extension"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension-release
+          path: ${{ runner.temp }}/package/*.golden-extension
+          if-no-files-found: error

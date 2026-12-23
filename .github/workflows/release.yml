@@ -1,0 +1,55 @@
+name: Publish a MapGyver extension
+
+on:
+  workflow_call:
+    inputs:
+      archive_name:
+        description: Archive filename prefix
+        required: true
+        type: string
+      tag:
+        description: Existing version tag to package
+        required: true
+        type: string
+
+jobs:
+  package:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/package.yml
+    with:
+      archive_name: ${{ inputs.archive_name }}
+      tag: ${{ inputs.tag }}
+
+  publish:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: extension-release
+          path: ${{ runner.temp }}/package
+      - name: Publish the verified archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$RELEASE_TAG" == v* ]]
+          shopt -s nullglob
+          archives=("$RUNNER_TEMP"/package/*.golden-extension)
+          test "${#archives[@]}" -eq 1
+          archive=${archives[0]}
+          if release=$(gh release view "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --json isDraft,assets); then
+            if [[ $(jq -r '.isDraft' <<< "$release") == false ]]; then
+              jq -e --arg name "${archive##*/}" '.assets | any(.name == $name)' <<< "$release"
+              exit
+            fi
+          else
+            gh release create "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
+          fi
+          gh release upload "$RELEASE_TAG" "$archive" -R "$GITHUB_REPOSITORY" --clobber
+          options=()
+          if [[ ${RELEASE_TAG%%+*} == *-* ]]; then options+=(--prerelease); fi
+          gh release edit "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --draft=false "${options[@]}"
