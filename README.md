@@ -7,11 +7,15 @@ Use **Use this template** on GitHub or clone this repository to start a MapGyver
 3. In MapGyver, open **Manage Extensions → Install from File** and select the archive. Create your generator from the Medias menu.
 4. Push a tag that matches the version in `extension.ts`, for example `git tag v0.1.0` followed by `git push origin v0.1.0`. The workflow publishes a GitHub release with one compatible `.golden-extension` asset. Authors can rerun it from **Actions → Build and release the extension** with the existing tag.
 
+The tag push is sufficient to publish. Pull requests and branch pushes only run the package check and upload a test artifact.
+
 Users can install stable releases from public repositories with **Manage Extensions → Install from Git URL**. Tags with a SemVer prerelease suffix generate GitHub prereleases.
 
 ## SDK and existing extension repositories
 
-[host-sdk](host-sdk/REFERENCE.md) contains the original export from [MapGyver 2 beta 17](https://github.com/Golden-Geek/MapGyver2/releases/tag/1.0.0b17) on Windows x64, including its JSON descriptor, TypeScript declarations, examples and Rust/WASM guest files. It targets the public contracts of the installed app. Golden Core maintains the [SDK types](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-sdk) and [authoring tool](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-extension-tool).
+[host-sdk](host-sdk/REFERENCE.md) contains the export from [MapGyver 2 beta 17](https://github.com/Golden-Geek/MapGyver2/releases/tag/1.0.0b17) on Windows x64, including its JSON descriptor, TypeScript declarations, examples and Rust/WASM guest files. It targets the public contracts of the installed app. Golden Core maintains the [SDK types](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-sdk) and [authoring tool](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-extension-tool).
+
+Maintainers update the default branch with a verified host export for every MapGyver release. Review contract, export, and tooling changes alongside the corresponding MapGyver work. [SDK update procedure](https://github.com/Golden-Geek/MapGyver2/blob/main/docs/reference/extension-sdk/README.md#keep-the-standalone-sdk-current)
 
 Existing extension repositories can call this repository's `package.yml` for packaging checks and `release.yml` for publishing. Copy the caller workflow and replace each local `uses:` with `Golden-Geek/MapGyverExtensionSDK/.github/workflows/<file>@<sdk-commit>`, using a commit SHA from this repository. That single pin selects both the workflow and the host export it validates against. Release jobs need `contents: write`. Packaging checks only need `contents: read`.
 
