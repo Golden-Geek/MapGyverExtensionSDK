@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: Golden-Geek/GoldenCore
-          ref: 4c98e4efc9c78ac39389c40edc7025107da3bc8f
+          ref: 2a0401ed89b794d9d471d8fe108d3fd9ba466522
           path: .golden-author
           persist-credentials: false
       - uses: actions/setup-node@v6

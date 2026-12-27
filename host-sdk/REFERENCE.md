@@ -1,6 +1,6 @@
 # mapgyver extension contracts
 
-Host build `1.0.0-beta.17` and SDK ABI 1.
+Host build `1.0.0-beta.18` and SDK ABI 1.
 
 See `sdk.json` for platform, execution classes, permissions and limits.
 
@@ -16,9 +16,9 @@ Owner `golden.video`, minor 2 and status `available`.
 
 ## `golden.video.triangles@1`
 
-Owner `golden.video`, minor 1 and status `available`.
+Owner `golden.video`, minor 2 and status `available`.
 
-    Prepare a bounded WGSL geometry producer with depth-tested triangle views. A program declares capacity, stride, vertices per instance, parameters and compute texture inputs. An optional fullscreen resolve samples one earlier raster target. The host supplies each output extent.
+    Prepare a bounded WGSL geometry producer with depth-tested triangle views. A program declares capacity, stride, vertices per instance, parameters and compute texture inputs. The host supplies each output extent and declared raster image inputs. An optional fullscreen resolve samples one earlier raster target and retains the view's image inputs.
 
 ## `mapgyver.media.prepared-color@1`
 
@@ -43,6 +43,12 @@ Owner `mapgyver`, minor 0 and status `available`.
 Owner `mapgyver`, minor 19 and status `available`.
 
     Add a media source with typed settings under Media Parameters and a prepared render binding. A canvas-marks source declares its ordered collection paths and parameter record in canvasInput. A gpu-field uses the package's host-sized Golden Video program and its declared shader inputs. A triangles source binds named channels and typed parameter paths to a Golden Video triangle program through geometry. Declare geometry.spatial to bind object and camera parameters to the 3D Editor. An optional timeline names package-owned cue, layer and clip authored types plus the tracks collection on each clip.
+
+## `mapgyver.media.source@2`
+
+Owner `mapgyver`, minor 23 and status `available`.
+
+    Declare named media views, a review view, scoped transform references, numeric output columns, raster image References, typed animation tracks and scoped tools for reviewed proposals. The bind operation creates a reviewed bidirectional Golden parameter binding. Check for the generation field to use route-bound desktop generation.
 
 ## `mapgyver.scene.sprites@1`
 

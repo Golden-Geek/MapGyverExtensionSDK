@@ -1,0 +1,2 @@
+# Preserve the exact bytes exported by the released host.
+host-sdk/** -text
