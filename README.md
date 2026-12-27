@@ -13,7 +13,7 @@ Users can install stable releases from public repositories with **Manage Extensi
 
 ## SDK and existing extension repositories
 
-[host-sdk](host-sdk/REFERENCE.md) contains the export from [MapGyver 2 beta 18](https://github.com/Golden-Geek/MapGyver2/releases/tag/1.0.0b18) on Windows x64, including its JSON descriptor, TypeScript declarations, examples and Rust/WASM guest files. It targets the public contracts of the installed app. Golden Core maintains the [SDK types](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-sdk) and [authoring tool](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-extension-tool).
+[host-sdk](host-sdk/REFERENCE.md) contains the export from [MapGyver 2 beta 19](https://github.com/Golden-Geek/MapGyver2/releases/tag/1.0.0b19) on Windows x64, including its JSON descriptor, TypeScript declarations, examples and Rust/WASM guest files. It targets the public contracts of the installed app. Golden Core maintains the [SDK types](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-sdk) and [authoring tool](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-extension-tool).
 
 Media source 2.23 supports authored Golden parent rows in spatial scenes. Declare `rowDepth` on the authored collection and set `geometry.spatial.nodeHierarchy` to `true` so transforms and the 3D outliner share one hierarchy. [Spatial source authoring](https://github.com/Golden-Geek/MapGyver2/blob/main/docs/reference/media-source-contract.md#editing-an-assembly)
 
@@ -36,7 +36,7 @@ Use Node 26.5.0, npm 11.17.0, and Rust 1.97.0 with the platform's native compile
 
 ```sh
 git clone https://github.com/Golden-Geek/GoldenCore.git .golden-author
-git -C .golden-author checkout --detach 2a0401ed89b794d9d471d8fe108d3fd9ba466522
+git -C .golden-author checkout --detach d9742439cfe3bd7d15ae4593e9407988784f3f4e
 rustup toolchain install 1.97.0 --profile minimal
 npm ci --prefix .golden-author
 cargo +1.97.0 build --locked --release --manifest-path .golden-author/Cargo.toml -p golden_extensions -p golden_extension_test --bin golden_extension_archive --bin golden_extension_test
