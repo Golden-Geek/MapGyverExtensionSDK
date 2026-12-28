@@ -1,6 +1,6 @@
 # mapgyver extension contracts
 
-Host build `1.0.0-beta.19` and SDK ABI 1.
+Host build `1.0.0-beta.20` and SDK ABI 1.
 
 See `sdk.json` for platform, execution classes, permissions and limits.
 
