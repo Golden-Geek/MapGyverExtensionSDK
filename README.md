@@ -13,7 +13,7 @@ Users can install stable releases from public repositories with **Manage Extensi
 
 ## SDK and existing extension repositories
 
-[host-sdk](host-sdk/REFERENCE.md) contains the export from [MapGyver 2 beta 20](https://github.com/Golden-Geek/MapGyver2/releases/tag/1.0.0b20) on Windows x64, including its JSON descriptor, TypeScript declarations, examples and Rust/WASM guest files. It targets the public contracts of the installed app. Golden Core maintains the [SDK types](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-sdk) and [authoring tool](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-extension-tool).
+[host-sdk](host-sdk/REFERENCE.md) contains the export from [MapGyver 2 beta 21](https://github.com/Golden-Geek/MapGyver2/releases/tag/1.0.0b21) on Windows x64, including its JSON descriptor, TypeScript declarations, examples and Rust/WASM guest files. It targets the public contracts of the installed app. Golden Core maintains the [SDK types](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-sdk) and [authoring tool](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-extension-tool).
 
 Media source 2.23 supports authored Golden parent rows in spatial scenes. Declare `rowDepth` on the authored collection and set `geometry.spatial.nodeHierarchy` to `true` so transforms and the 3D outliner share one hierarchy. [Spatial source authoring](https://github.com/Golden-Geek/MapGyver2/blob/main/docs/reference/media-source-contract.md#editing-an-assembly)
 
